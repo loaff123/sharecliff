@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharecliff · Equal Shares</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<header><div class="wrap line">
+<div class="logo"><svg viewBox="0 0 46 39" width="44" aria-hidden="true"><path fill="#5644b5" d="M1 2h14v21H1zm16 0h13v35H17z"/><path fill="#d45130" d="M32 14h13v23H32z"/></svg>Sharecliff</div>
+<nav inert><button id="lang">简中</button><button id="load" data-t="Import|导入"></button><input id="file" type="file" accept=".json" hidden><button class="solid" id="save"><svg viewBox="0 0 20 20" width="17" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg><span data-t="Export proof|导出证明"></span></button></nav>
+</div></header>
+<main class="wrap" inert>
+<div class="line heading">
+<div><p class="over" data-t="Participatory budgeting  /  Equal Shares|参与式预算  /  平等份额法"></p><h1 id="title"></h1></div>
+<div class="row"><label class="sr" for="scenario" data-t="Scenario|案例"></label><select id="scenario"></select><button id="edit" data-t="Edit model|编辑模型"></button></div>
+</div>
+<p id="context"></p>
+<div id="alert" role="alert" hidden></div>
+<div class="board">
+<section class="timeline">
+<div class="line"><h2 data-t="Funding by budget|各预算下的获资助项目"></h2><button id="zoom" aria-pressed="false" data-t="Focus on change|聚焦变化"></button></div>
+<div class="legend"><span data-t="Funded|获资助"></span><span data-t="Drops out|落选"></span><span data-t="Enters|入选"></span></div>
+<div id="chart" aria-hidden="true"></div>
+<label class="sr" for="slider" data-t="Move across budgets|沿预算范围移动"></label>
+<input type="range" id="slider" step="1" aria-describedby="stats">
+<div class="line below"><span id="stats"></span><button id="reset" class="link" data-t="Reset view|重置视图"></button></div>
+</section>
+<section class="inspect">
+<p class="over" data-t="Selected budget|当前预算"></p>
+<div class="picker"><button id="minus" data-a="Previous budget unit|减少一个预算单位">−</button><label class="sr" for="budget" data-t="Budget|预算"></label><input type="text" inputmode="numeric" id="budget"><button id="plus" data-a="Next budget unit|增加一个预算单位">+</button></div>
+<div class="line switch"><button id="prev" data-a="Previous loss|上一处落选">←</button><label class="sr" for="loss" data-t="Jump to a loss|跳到落选边界"></label><select id="loss"></select><button id="next" data-a="Next loss|下一处落选">→</button></div>
+<div id="change" role="status"></div>
+<div id="spent"></div>
+</section>
+</div>
+<section class="replay">
+<div class="line"><h2 data-t="Replay the decision|回看资助过程"></h2><div class="toggle"><button id="before"></button><button id="after"></button></div></div>
+<div class="line path"><div id="steps"></div><span id="spend"></span></div>
+<p id="reason"></p>
+<div id="crossing" hidden></div>
+<div class="scroll" tabindex="0" role="region" data-a="Round prices|本轮报价"><table><thead><tr><th data-t="Project|项目"></th><th data-t="Cost|成本"></th><th data-t="Approvals|赞成票"></th><th data-t="Available|可用余额"></th><th data-t="Payment cap|支付上限"></th><th data-t="Effective votes|有效票数"></th></tr></thead><tbody id="prices"></tbody></table></div>
+<details id="wallets"><summary data-t="Inspect payments by ballot group|按选票组合查看付款"></summary><p data-t="The payment shown is per person. Each row shows one input group.|每项付款按人计算。每行对应一个输入组合。"></p><div class="scroll" tabindex="0" role="region" data-a="Group payments|组合付款"><table><thead><tr><th data-t="Approved projects|赞成的项目"></th><th data-t="People|人数"></th><th data-t="Exact payment|精确付款额"></th></tr></thead><tbody id="charges"></tbody></table></div></details>
+</section>
+<section class="bands">
+<div class="line"><h2 data-t="Funding intervals|资助区间"></h2><span id="cert"></span></div>
+<p data-t="Each row covers an unbroken run of identical funded projects. Select a range to jump to its first budget.|每行表示获资助项目相同的连续区间。选择区间可跳到其起点。"></p>
+<div id="bands"></div>
+</section>
+<footer>
+<p>Faliszewski et al. · <a href="https://www.ijcai.org/proceedings/2023/0297.pdf">Participatory Budgeting: Data, Tools, and Analysis</a> · IJCAI 2023</p>
+<p data-t="One round of budget endowments, without completion. Equal effective votes favour lower cost, then more approvals, then earlier input order. Balances can remain unspent. Displayed decimals are rounded. Decisions use exact fractions.|仅按初始份额分配，不另行补足。有效票数相同时依次优先成本低、原始赞成票多、输入顺序靠前的项目。资金可能有结余。决策采用精确分数，小数显示经过舍入。"></p>
+<p><a href="https://equalshares.net/explanation/" data-t="How Equal Shares works|平等份额法"></a> · <a href="https://pabulib.org/preview/Netherlands_Amsterdam_2022_Centrum.pb" data-t="Amsterdam data · Pabulib|阿姆斯特丹数据 · Pabulib"></a> · <a href="./LICENSE" data-t="Licence|许可"></a></p>
+</footer>
+</main>
+<dialog id="editor">
+<form id="form">
+<div class="line"><h2 data-t="Edit budget model|编辑预算模型"></h2><button type="button" id="close" data-t="Cancel|取消"></button></div>
+<p data-t="One whole currency unit per step. Use anonymous counts only. Exports include names and counts. Order breaks final ties. Changes apply to a separate scenario.|以整数货币单位计算。只输入匿名计数。导出文件含项目名称和计数。最终平局按列表顺序决定。修改将应用到独立案例。"></p>
+<div class="row limits"><label><span data-t="First budget|预算下限"></span><input id="lo" inputmode="numeric" required></label><label><span data-t="Last budget|预算上限"></span><input id="hi" inputmode="numeric" required></label></div>
+<details open><summary data-t="Project names and costs|项目名称与成本"></summary><div id="projectRows"></div><button type="button" id="addProject" data-t="+ Project|添加项目"></button></details>
+<details id="groupEdit"><summary data-t="Approval groups|赞成票组合"></summary>
+<p data-t="Enter group size and tick each supported project. Letters follow project order. Empty choices still count towards the electorate.|填写每组人数并勾选支持项目，字母按列表顺序排列。未选择项目的选民也会计入总人数。"></p>
+<div class="scroll" id="groupRows"></div>
+<button type="button" id="addGroup" data-t="+ Group|添加组合"></button></details>
+<div id="formError" role="alert"></div>
+<button class="solid" id="apply" data-t="Calculate all budgets|计算所有预算"></button>
+</form></dialog>
+<script type="module" src="./app.mjs"></script>
+</body></html>
