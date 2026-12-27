@@ -1,5 +1,7 @@
 # Sharecliff
 
+[Explore budgets online · 在线体验](https://loaff123.github.io/sharecliff/)
+
 At €70,668, a pocket park and planter seats receive €52,100. At €70,669, a street garden replaces the seats and total spending falls by €4,500. Both decisions use the same ballots.
 
 Sharecliff helps a community budget facilitator answer *where could we lose a funded project if the budget goes up?* It maps **every integer budget** in a range under the approval, cost-utility Method of Equal Shares. Pick a loss, compare the first round where the decisions diverge, then follow the money down to individual payments by approval group. A single-budget calculator needs repeated runs for this question. A coarse grid can skip a reversal entirely.
